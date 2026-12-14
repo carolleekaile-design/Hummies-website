@@ -1142,10 +1142,10 @@ document.addEventListener('pointerdown',function(e){
  if(reduce||!e.isPrimary)return;
  var host=document.querySelector('dialog[open]')||document.body,n=7;
  for(var i=0;i<n;i++){
-  var d=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.6,r=34+Math.random()*30,sz=20+Math.random()*10;
-  d.style.cssText='position:fixed;left:'+(e.clientX-sz/2)+'px;top:'+(e.clientY-sz/2)+'px;width:'+sz+'px;height:'+sz+'px;pointer-events:none;z-index:2147483647;background:url("'+uri(cur)+'") center/contain no-repeat';
-  host.appendChild(d);
-  if(d.animate){var an=d.animate([{transform:'translate(0,0) scale(.6) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+16)+'px) scale(1) rotate('+(Math.random()*160-80)+'deg)',opacity:0}],{duration:620,easing:'cubic-bezier(.2,.7,.3,1)'});an.onfinish=(function(x){return function(){x.remove()}})(d)}else d.remove();
+ var d=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.6,r=34+Math.random()*30,sz=20+Math.random()*10;
+ d.style.cssText='position:fixed;left:'+(e.clientX-sz/2)+'px;top:'+(e.clientY-sz/2)+'px;width:'+sz+'px;height:'+sz+'px;pointer-events:none;z-index:2147483647;background:url("'+uri(cur)+'") center/contain no-repeat';
+ host.appendChild(d);
+ if(d.animate){var an=d.animate([{transform:'translate(0,0) scale(.6) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+16)+'px) scale(1) rotate('+(Math.random()*160-80)+'deg)',opacity:0}],{duration:620,easing:'cubic-bezier(.2,.7,.3,1)'});an.onfinish=(function(x){return function(){x.remove()}})(d)}else d.remove();
  }
 },{passive:true});
 })();
@@ -1256,15 +1256,15 @@ function paint(){var ti=0,di=0;
  for(var i=0;i<8;i++){var s=$("tz"+i);s.classList.remove("has");s.querySelector(".fill").classList.remove("on");s.style.opacity=".18"}
  for(var j=0;j<5;j++){var z=$("bz"+j);z.classList.remove("has");z.querySelector(".fill").classList.remove("on");z.style.opacity=".18"}
  var cf=CFG[cur];cf.g.forEach(function(g,gi){var kind=g[1];
-  for(var n=0;n<g[2];n++){var idx=kind==="t"?ti++:di++;var s=$((kind==="t"?"tz":"bz")+idx);if(!s)continue;s.style.opacity="1";
-   var nm=sel[gi][n];if(nm){s.classList.add("has");setCol((kind==="t"?"tc":"bc")+idx,colr(nm));var fl=s.querySelector(".fill");fl.classList.add("on")}}});
+ for(var n=0;n<g[2];n++){var idx=kind==="t"?ti++:di++;var s=$((kind==="t"?"tz":"bz")+idx);if(!s)continue;s.style.opacity="1";
+ var nm=sel[gi][n];if(nm){s.classList.add("has");setCol((kind==="t"?"tc":"bc")+idx,colr(nm));var fl=s.querySelector(".fill");fl.classList.add("on")}}});
 }
 function render(){var box=$("bldgroups");box.innerHTML="";var cf=CFG[cur],n=1;
  cf.g.forEach(function(g,gi){n++;var d=document.createElement("div");
-  var cnt=sel[gi].filter(Boolean).length;
-  d.innerHTML='<h3>'+n+' · '+g[0]+' (choose '+g[2]+') <span class="bld-count">'+cnt+' / '+g[2]+'</span></h3><div class="bld-chips"></div>';
-  var ch=d.querySelector(".bld-chips");g[3].forEach(function(it){var b=document.createElement("button");b.type="button";b.dataset.g=gi;b.dataset.n=it;b.setAttribute("aria-pressed",sel[gi].indexOf(it)>-1?"true":"false");var i=document.createElement("i");i.style.background=colr(it);b.appendChild(i);b.appendChild(document.createTextNode(it));ch.appendChild(b)});
-  box.appendChild(d)});
+ var cnt=sel[gi].filter(Boolean).length;
+ d.innerHTML='<h3>'+n+' · '+g[0]+' (choose '+g[2]+') <span class="bld-count">'+cnt+' / '+g[2]+'</span></h3><div class="bld-chips"></div>';
+ var ch=d.querySelector(".bld-chips");g[3].forEach(function(it){var b=document.createElement("button");b.type="button";b.dataset.g=gi;b.dataset.n=it;b.setAttribute("aria-pressed",sel[gi].indexOf(it)>-1?"true":"false");var i=document.createElement("i");i.style.background=colr(it);b.appendChild(i);b.appendChild(document.createTextNode(it));ch.appendChild(b)});
+ box.appendChild(d)});
  if(cf.info){var p=document.createElement("p");p.className="sub";p.textContent=cf.info;box.appendChild(p)}}
 function setSer(k){cur=k;var m=D.mach[k];$("mach").innerHTML='<g class="mw in">'+m.svg+'</g>';$("bldnote").textContent=m.name+" · "+m.note;
  [].forEach.call($("bldser").children,function(b){b.setAttribute("aria-pressed",b.dataset.n===k?"true":"false")});

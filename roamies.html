@@ -906,13 +906,13 @@ h3,.trays3 .card h3,.s3 h3{font-size:1.25rem!important}
 (function(){
 var pages=[].slice.call(document.querySelectorAll('.page')),links=[].slice.call(document.querySelectorAll('nav a'));
 function route(first){
-  var h=(location.hash||'#home').slice(1).split('/'),p=h[0]||'home',s=h[1];
-  if(!document.getElementById('p-'+p)){p='home';s=null}
-  pages.forEach(function(x){x.hidden=x.id!=='p-'+p});
-  links.forEach(function(a){a.classList.toggle('on',a.dataset.page===p)});
-  if(p==='trays'){s=s||'hot';[].forEach.call(document.querySelectorAll('#p-trays [data-sub]'),function(x){if(x.tagName==='SECTION')x.hidden=x.dataset.sub!==s;else x.classList.toggle('on',x.dataset.sub===s)});window.scrollTo(0,0);return}
-  var t=s&&document.getElementById('t-'+s);
-  if(t){setTimeout(function(){t.scrollIntoView({behavior:first?'auto':'smooth'})},30)}else{window.scrollTo(0,0)}
+ var h=(location.hash||'#home').slice(1).split('/'),p=h[0]||'home',s=h[1];
+ if(!document.getElementById('p-'+p)){p='home';s=null}
+ pages.forEach(function(x){x.hidden=x.id!=='p-'+p});
+ links.forEach(function(a){a.classList.toggle('on',a.dataset.page===p)});
+ if(p==='trays'){s=s||'hot';[].forEach.call(document.querySelectorAll('#p-trays [data-sub]'),function(x){if(x.tagName==='SECTION')x.hidden=x.dataset.sub!==s;else x.classList.toggle('on',x.dataset.sub===s)});window.scrollTo(0,0);return}
+ var t=s&&document.getElementById('t-'+s);
+ if(t){setTimeout(function(){t.scrollIntoView({behavior:first?'auto':'smooth'})},30)}else{window.scrollTo(0,0)}
 }
 window.addEventListener('hashchange',function(){route(false)});route(true);
 
@@ -977,9 +977,9 @@ var S='stroke="#5A3015" stroke-width="2.4" stroke-linecap="round" stroke-linejoi
 function base(k,tint){var h='',i,x,y;
  if(k==='cup'){for(i=0;i<8;i++){x=84+(i%4)*104;y=150+Math.floor(i/4)*76;h+='<g transform="translate('+x+' '+y+')"><path d="M0 0h54l-6 62h-42z" fill="#fff" '+S+'/><path d="M2 20h50l-4 40h-42z" fill="'+tint+'" opacity=".85"/><path d="M27 0l14 -22" '+S+' fill="none"/></g>'}return h}
  for(i=0;i<9;i++){x=76+(i%3)*128;y=150+Math.floor(i/3)*52;
-  if(k==='boat')h+='<g transform="translate('+x+' '+y+')"><path d="M0 4h104l-14 38h-76z" fill="#E3B98A" '+S+'/><ellipse cx="52" cy="6" rx="38" ry="12" fill="#F0B060" '+S+'/></g>';
-  if(k==='pop')h+='<g transform="translate('+(x+22)+' '+(y-8)+')"><circle cx="14" cy="8" r="13" fill="#FFF8E8" '+S+'/><circle cx="34" cy="6" r="14" fill="#FBF1CF" '+S+'/><circle cx="52" cy="10" r="12" fill="#FFF8E8" '+S+'/><path d="M2 14h62l-8 36h-46z" fill="#fff" '+S+'/></g>';
-  if(k==='mag')h+='<g transform="translate('+x+' '+y+')"><path d="M0 14h104l-14 28h-76z" fill="#E3B98A" '+S+'/><rect x="14" y="0" width="64" height="28" rx="14" fill="#8A4A24" '+S+'/><path d="M78 14h20" '+S+' fill="none"/></g>'}
+ if(k==='boat')h+='<g transform="translate('+x+' '+y+')"><path d="M0 4h104l-14 38h-76z" fill="#E3B98A" '+S+'/><ellipse cx="52" cy="6" rx="38" ry="12" fill="#F0B060" '+S+'/></g>';
+ if(k==='pop')h+='<g transform="translate('+(x+22)+' '+(y-8)+')"><circle cx="14" cy="8" r="13" fill="#FFF8E8" '+S+'/><circle cx="34" cy="6" r="14" fill="#FBF1CF" '+S+'/><circle cx="52" cy="10" r="12" fill="#FFF8E8" '+S+'/><path d="M2 14h62l-8 36h-46z" fill="#fff" '+S+'/></g>';
+ if(k==='mag')h+='<g transform="translate('+x+' '+y+')"><path d="M0 14h104l-14 28h-76z" fill="#E3B98A" '+S+'/><rect x="14" y="0" width="64" height="28" rx="14" fill="#8A4A24" '+S+'/><path d="M78 14h20" '+S+' fill="none"/></g>'}
  return h}
 var cur=null,sel=[];
 function paint(){var ti=0,di=0,i;for(i=0;i<6;i++){var s=$('tz'+i);s.classList.remove('has');s.style.opacity='.2'}
@@ -988,9 +988,9 @@ function paint(){var ti=0,di=0,i;for(i=0;i<6;i++){var s=$('tz'+i);s.classList.re
  var tint=CFG[cur].tint||'#F6E3A1';if(CFG[cur].dyn){var f=sel[0]&&sel[0][0];tint=f?colr(f):'#F6E3A1'}$('basegrid').innerHTML=base(CFG[cur].base,tint)}
 function render(){var box=$('bldgroups');box.innerHTML='';var n=1;
  CFG[cur].g.forEach(function(g,gi){n++;var d=document.createElement('div');d.className='bstep';var cnt=sel[gi].filter(Boolean).length;if(cnt>=g[2])d.classList.add('bfull');
-  d.innerHTML='<div class="bsh"><span class="bn">'+n+'</span><h3>'+g[0]+' <small>(choose '+g[2]+')</small></h3><span class="bld-count">'+cnt+' / '+g[2]+'</span></div><div class="bar"><i style="width:'+Math.round(cnt/g[2]*100)+'%"></i></div><div class="bld-chips"></div>';
-  var ch=d.querySelector('.bld-chips');g[3].forEach(function(it){var b=document.createElement('button');b.type='button';b.dataset.g=gi;b.dataset.n=it;b.setAttribute('aria-pressed',sel[gi].indexOf(it)>-1?'true':'false');var i=document.createElement('i');i.style.background=colr(it);b.appendChild(i);b.appendChild(document.createTextNode(it));ch.appendChild(b)});
-  box.appendChild(d)})}
+ d.innerHTML='<div class="bsh"><span class="bn">'+n+'</span><h3>'+g[0]+' <small>(choose '+g[2]+')</small></h3><span class="bld-count">'+cnt+' / '+g[2]+'</span></div><div class="bar"><i style="width:'+Math.round(cnt/g[2]*100)+'%"></i></div><div class="bld-chips"></div>';
+ var ch=d.querySelector('.bld-chips');g[3].forEach(function(it){var b=document.createElement('button');b.type='button';b.dataset.g=gi;b.dataset.n=it;b.setAttribute('aria-pressed',sel[gi].indexOf(it)>-1?'true':'false');var i=document.createElement('i');i.style.background=colr(it);b.appendChild(i);b.appendChild(document.createTextNode(it));ch.appendChild(b)});
+ box.appendChild(d)})}
 function confetti(){var sc=document.querySelector('.bld-scene');if(!sc)return;var cs=['#F5A55B','#F0C7AC','#8FAAB8','#E98C6B','#F2B84B','#8DB36A'];for(var i=0;i<22;i++){var c=document.createElement('span');c.className='bconf';c.style.background=cs[i%cs.length];c.style.setProperty('--x',(Math.random()*340-170)+'px');c.style.setProperty('--y',(Math.random()*-170-20)+'px');c.style.setProperty('--r',(Math.random()*720-360)+'deg');sc.appendChild(c);(function(x){setTimeout(function(){x.remove()},1100)})(c)}}
 var wasFull=false;
 function url(){var m='Hi Roamies! I built this tray: '+CFG[cur].name;CFG[cur].g.forEach(function(g,gi){var v=sel[gi].filter(Boolean);if(v.length)m+=' | '+g[0]+': '+v.join(', ')});m+='. Event: '+($('bev').value||'-')+'. Guests: '+($('bg').value||'-')+'.';return'https://wa.me/6598731713?text='+encodeURIComponent(m)}
@@ -1012,14 +1012,14 @@ setSer('pancake');
 })();
 var f=document.getElementById('enq');
 if(f)f.addEventListener('submit',function(e){
-  e.preventDefault();var m=document.getElementById('enqm'),d=new FormData(f),tr=d.getAll('trays').join(', ');
-  var body='Event: '+d.get('event')+'\nDate: '+(d.get('date')||'-')+'\nGuests: '+(d.get('guests')||'-')+'\nVenue: '+(d.get('venue')||'-')+'\nTrays: '+(tr||'-')+'\nPhone: '+d.get('phone')+'\n\n'+(d.get('msg')||'');
-  var data={access_key:"d9adee38-46fb-47bc-bca7-a14f73b4c5ef",subject:"Roamies enquiry - "+d.get('name'),from_name:"Hummies Roamies website",name:d.get('name'),message:body};
-  if(d.get('email'))data.email=d.get('email');
-  m.textContent='Sending...';
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-   .then(function(r){return r.json()}).then(function(j){if(j.success){m.textContent='Thank you! We will reply on WhatsApp soon.';f.reset()}else{throw 0}})
-   .catch(function(){m.innerHTML='Sorry, that did not send. Please message us on <a href="https://wa.me/6598731713?text=Hi%20Hummies%20Roamies%21%20I%27d%20like%20to%20ask%20about%20Roamies%20trays%20for%20my%20event.">WhatsApp</a>.'});
+ e.preventDefault();var m=document.getElementById('enqm'),d=new FormData(f),tr=d.getAll('trays').join(', ');
+ var body='Event: '+d.get('event')+'\nDate: '+(d.get('date')||'-')+'\nGuests: '+(d.get('guests')||'-')+'\nVenue: '+(d.get('venue')||'-')+'\nTrays: '+(tr||'-')+'\nPhone: '+d.get('phone')+'\n\n'+(d.get('msg')||'');
+ var data={access_key:"d9adee38-46fb-47bc-bca7-a14f73b4c5ef",subject:"Roamies enquiry - "+d.get('name'),from_name:"Hummies Roamies website",name:d.get('name'),message:body};
+ if(d.get('email'))data.email=d.get('email');
+ m.textContent='Sending...';
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+ .then(function(r){return r.json()}).then(function(j){if(j.success){m.textContent='Thank you! We will reply on WhatsApp soon.';f.reset()}else{throw 0}})
+ .catch(function(){m.innerHTML='Sorry, that did not send. Please message us on <a href="https://wa.me/6598731713?text=Hi%20Hummies%20Roamies%21%20I%27d%20like%20to%20ask%20about%20Roamies%20trays%20for%20my%20event.">WhatsApp</a>.'});
 });
 })();
 
