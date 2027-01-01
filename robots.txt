@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hummiescatering.sg/sitemap.xml
+Sitemap: https://hummiescatering.sg/sitemap-2.xml
